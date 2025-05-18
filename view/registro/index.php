@@ -61,7 +61,7 @@
 
                                         <div class="mb-3">
                                             <label for="userpassword" class="form-label">Contraseña</label>
-                                            <input type="password" class="form-control" id="userpassword" placeholder="Ingrese Contraseña" required="">
+                                            <input type="password" class="form-control" id="usu_pass" placeholder="Ingrese Contraseña" required="">
                                             <div class="invalid-feedback">
                                                 Please Enter Password
                                             </div>
@@ -69,7 +69,7 @@
 
                                         <div class="mb-3">
                                             <label for="userpassword" class="form-label">Confirmar Contraseña</label>
-                                            <input type="password" class="form-control" id="userpassword" placeholder="Confirmar Contraseña" required="">
+                                            <input type="password" class="form-control" id="usu_pass_confir" placeholder="Confirmar Contraseña" required="">
                                             <div class="invalid-feedback">
                                                 Please Enter Password
                                             </div>
@@ -251,6 +251,7 @@
 
     <!-- validation init -->
     <script src="../../assets/js/validation.init.js"></script>
+    <script type="text/javascript" src="registro.js"></script>
 
 </body>
 
