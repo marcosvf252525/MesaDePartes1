@@ -2,7 +2,6 @@
 /* TODO: Incluye el archivo de configuración de la conexión a la base de datos y la clase Usuario */
 require_once("../config/conexion.php");
 require_once("../models/Usuario.php");
-require_once("../models/Email.php");
 
 /* TODO:Crea una instancia de la clase Usuario */
 $usuario = new Usuario();
