@@ -14,7 +14,7 @@ if (isset($_SESSION["usu_id"])) {
     <meta charset="utf-8">
     <title>Acceso | Mesa de Partes</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Mesa de Partes virtual de Mesa de Partes - acceso de usuarios" name="description">
+    <meta content="Mesa de Partes virtual - acceso de usuarios" name="description">
     <meta content="Marcos Villafuerte Fajardo" name="author">
 
     <!-- Sweet Alert-->
@@ -44,7 +44,7 @@ if (isset($_SESSION["usu_id"])) {
                             <div class="d-flex flex-column h-100">
                                 <div class="mb-4 mb-md-5 text-center">
                                     <a href="index.php" class="d-block auth-logo">
-                                        <span class="logo-txt">Mesa de Partes</span>
+                                        <span class="logo-txt"><i class="mdi mdi-file-document-multiple-outline text-primary me-1"></i>Mesa de Partes</span>
                                     </a>
                                 </div>
                                 <div class="auth-content my-auto">
@@ -139,16 +139,15 @@ if (isset($_SESSION["usu_id"])) {
                                                 <div class="testi-contain text-white">
                                                     <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                                    <h4 class="mt-4 fw-medium lh-base text-white">"Nuestro compromiso es construir rutas que unan distancias, llevando en cada trayecto el valor del esfuerzo, la confianza y el respeto por quienes nos esperan."
-                                                    </h4>
+                                                    <h4 class="mt-4 fw-medium lh-base text-white">"Presenta tus documentos y trámites desde cualquier lugar, sin filas ni desplazamientos."</h4>
                                                     <div class="mt-4 pt-3 pb-5">
                                                         <div class="d-flex align-items-start">
                                                             <div class="flex-shrink-0 avatar-md">
-                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-account-tie"></i></span>
+                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-file-send-outline"></i></span>
                                                             </div>
                                                             <div class="flex-grow-1 ms-3 mb-4">
-                                                                <h5 class="font-size-18 text-white">Gerencia General</h5>
-                                                                <p class="mb-0 text-white-50">Mesa de Partes</p>
+                                                                <h5 class="font-size-18 text-white">Trámites en línea</h5>
+                                                                <p class="mb-0 text-white-50">Mesa de Partes virtual</p>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -159,15 +158,15 @@ if (isset($_SESSION["usu_id"])) {
                                                 <div class="testi-contain text-white">
                                                     <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                                    <h4 class="mt-4 fw-medium lh-base text-white">"Nuestra labor va más allá del transporte: es entrelazar historias, acercar caminos y ser parte del movimiento que impulsa el crecimiento de cada comunidad."</h4>
+                                                    <h4 class="mt-4 fw-medium lh-base text-white">"Recibe un número de expediente y haz el seguimiento de tu trámite en todo momento."</h4>
                                                     <div class="mt-4 pt-3 pb-5">
                                                         <div class="d-flex align-items-start">
                                                             <div class="flex-shrink-0 avatar-md">
-                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-truck-fast-outline"></i></span>
+                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-clock-fast"></i></span>
                                                             </div>
                                                             <div class="flex-grow-1 ms-3 mb-4">
-                                                                <h5 class="font-size-18 text-white">Área de Operaciones</h5>
-                                                                <p class="mb-0 text-white-50">Mesa de Partes</p>
+                                                                <h5 class="font-size-18 text-white">Seguimiento</h5>
+                                                                <p class="mb-0 text-white-50">Mesa de Partes virtual</p>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -178,15 +177,15 @@ if (isset($_SESSION["usu_id"])) {
                                                 <div class="testi-contain text-white">
                                                     <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                                    <h4 class="mt-4 fw-medium lh-base text-white">"En cada entrega llevamos más que productos: llevamos sueños, trabajo y la convicción de que conectar al mundo es también cuidar de su esencia y su gente."</h4>
+                                                    <h4 class="mt-4 fw-medium lh-base text-white">"Tu cuenta y tus datos protegidos con contraseñas cifradas y sesiones seguras."</h4>
                                                     <div class="mt-4 pt-3 pb-5">
                                                         <div class="d-flex align-items-start">
                                                             <div class="flex-shrink-0 avatar-md">
-                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-headset"></i></span>
+                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-shield-check-outline"></i></span>
                                                             </div>
                                                             <div class="flex-grow-1 ms-3 mb-4">
-                                                                <h5 class="font-size-18 text-white">Atención al Cliente</h5>
-                                                                <p class="mb-0 text-white-50">Mesa de Partes</p>
+                                                                <h5 class="font-size-18 text-white">Seguridad</h5>
+                                                                <p class="mb-0 text-white-50">Mesa de Partes virtual</p>
                                                             </div>
                                                         </div>
                                                     </div>

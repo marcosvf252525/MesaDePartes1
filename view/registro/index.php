@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <title>Registro | Mesa de Partes</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Mesa de Partes virtual de Mesa de Partes - registro de usuarios" name="description">
+    <meta content="Mesa de Partes virtual - registro de usuarios" name="description">
     <meta content="Marcos Villafuerte Fajardo" name="author">
 
     <!-- Sweet Alert-->
@@ -35,7 +35,7 @@
                             <div class="d-flex flex-column h-100">
                                 <div class="mb-4 mb-md-5 text-center">
                                     <a href="../../index.php" class="d-block auth-logo">
-                                        <span class="logo-txt">Mesa de Partes</span>
+                                        <span class="logo-txt"><i class="mdi mdi-file-document-multiple-outline text-primary me-1"></i>Mesa de Partes</span>
                                     </a>
                                 </div>
                                 <div class="auth-content my-auto">

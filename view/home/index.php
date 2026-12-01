@@ -18,7 +18,7 @@ $correo = htmlspecialchars($_SESSION["usu_correo"], ENT_QUOTES, "UTF-8");
     <meta charset="utf-8">
     <title>Inicio | Mesa de Partes</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Mesa de Partes virtual de Mesa de Partes" name="description">
+    <meta content="Mesa de Partes virtual" name="description">
     <meta content="Marcos Villafuerte Fajardo" name="author">
 
     <link href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
@@ -31,6 +31,7 @@ $correo = htmlspecialchars($_SESSION["usu_correo"], ENT_QUOTES, "UTF-8");
     <nav class="navbar navbar-light bg-white border-bottom">
         <div class="container">
             <span class="navbar-brand d-flex align-items-center gap-2">
+                <i class="mdi mdi-file-document-multiple-outline text-primary font-size-22"></i>
                 <span class="fw-semibold">Mesa de Partes</span>
             </span>
             <div class="d-flex align-items-center gap-3">
@@ -55,7 +56,7 @@ $correo = htmlspecialchars($_SESSION["usu_correo"], ENT_QUOTES, "UTF-8");
                 <h5 class="my-0 text-primary"><i class="mdi mdi-bullseye-arrow me-2"></i>Instrucciones para el registro en la Mesa de Partes</h5>
             </div>
             <div class="card-body">
-                <p class="card-text">La Mesa de Partes virtual permite presentar documentos a Mesa de Partes sin acudir a una oficina. Lea los pasos antes de registrar su trámite.</p>
+                <p class="card-text">La Mesa de Partes virtual permite presentar documentos sin acudir a una oficina. Lea los pasos antes de registrar su trámite.</p>
                 <h6 class="card-title">Paso 1: Datos del trámite</h6>
                 <p class="card-text">Indique el tipo de trámite, el área de destino y una breve descripción de lo que solicita.</p>
                 <h6 class="card-title">Paso 2: Documentos</h6>
