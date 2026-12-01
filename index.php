@@ -143,13 +143,12 @@ if (isset($_SESSION["usu_id"])) {
                                                     </h4>
                                                     <div class="mt-4 pt-3 pb-5">
                                                         <div class="d-flex align-items-start">
-                                                            <div class="flex-shrink-0">
-                                                                <img src="assets/picture/ana.png" class="avatar-md img-fluid rounded-circle" alt="...">
+                                                            <div class="flex-shrink-0 avatar-md">
+                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-account-tie"></i></span>
                                                             </div>
                                                             <div class="flex-grow-1 ms-3 mb-4">
-                                                                <h5 class="font-size-18 text-white">Yovana Ancco
-                                                                </h5>
-                                                                <p class="mb-0 text-white-50">Web Designer</p>
+                                                                <h5 class="font-size-18 text-white">Gerencia General</h5>
+                                                                <p class="mb-0 text-white-50">Mesa de Partes</p>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -163,13 +162,12 @@ if (isset($_SESSION["usu_id"])) {
                                                     <h4 class="mt-4 fw-medium lh-base text-white">"Nuestra labor va más allá del transporte: es entrelazar historias, acercar caminos y ser parte del movimiento que impulsa el crecimiento de cada comunidad."</h4>
                                                     <div class="mt-4 pt-3 pb-5">
                                                         <div class="d-flex align-items-start">
-                                                            <div class="flex-shrink-0">
-                                                                <img src="assets/picture/matthew1.0.png" class="avatar-md img-fluid rounded-circle" alt="...">
+                                                            <div class="flex-shrink-0 avatar-md">
+                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-truck-fast-outline"></i></span>
                                                             </div>
                                                             <div class="flex-grow-1 ms-3 mb-4">
-                                                                <h5 class="font-size-18 text-white">Marcos Villafuerte
-                                                                </h5>
-                                                                <p class="mb-0 text-white-50">Web Developer</p>
+                                                                <h5 class="font-size-18 text-white">Área de Operaciones</h5>
+                                                                <p class="mb-0 text-white-50">Mesa de Partes</p>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -183,11 +181,12 @@ if (isset($_SESSION["usu_id"])) {
                                                     <h4 class="mt-4 fw-medium lh-base text-white">"En cada entrega llevamos más que productos: llevamos sueños, trabajo y la convicción de que conectar al mundo es también cuidar de su esencia y su gente."</h4>
                                                     <div class="mt-4 pt-3 pb-5">
                                                         <div class="d-flex align-items-start">
-                                                            <img src="assets/picture/tom.png" class="avatar-md img-fluid rounded-circle" alt="...">
-                                                            <div class="flex-1 ms-3 mb-4">
-                                                                <h5 class="font-size-18 text-white">Alvaro </h5>
-                                                                <p class="mb-0 text-white-50">Manager
-                                                                </p>
+                                                            <div class="flex-shrink-0 avatar-md">
+                                                                <span class="avatar-title rounded-circle bg-white text-primary font-size-24"><i class="mdi mdi-headset"></i></span>
+                                                            </div>
+                                                            <div class="flex-grow-1 ms-3 mb-4">
+                                                                <h5 class="font-size-18 text-white">Atención al Cliente</h5>
+                                                                <p class="mb-0 text-white-50">Mesa de Partes</p>
                                                             </div>
                                                         </div>
                                                     </div>
