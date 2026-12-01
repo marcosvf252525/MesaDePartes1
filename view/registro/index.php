@@ -4,10 +4,10 @@
 <head>
 
     <meta charset="utf-8">
-    <title>Registro | Marcos</title>
+    <title>Registro | Mesa de Partes</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description">
-    <meta content="Themesbrand" name="author">
+    <meta content="Mesa de Partes virtual de Mesa de Partes - registro de usuarios" name="description">
+    <meta content="Marcos Villafuerte Fajardo" name="author">
 
     <!-- Sweet Alert-->
     <link href="../../assets/css/sweetalert2.min.css" rel="stylesheet" type="text/css">
@@ -34,7 +34,7 @@
                         <div class="w-100">
                             <div class="d-flex flex-column h-100">
                                 <div class="mb-4 mb-md-5 text-center">
-                                    <a href="index.html" class="d-block auth-logo">
+                                    <a href="../../index.php" class="d-block auth-logo">
                                         <span class="logo-txt">Mesa de Partes</span>
                                     </a>
                                 </div>
@@ -43,7 +43,7 @@
                                         <h5 class="mb-0">Registre su cuenta</h5>
                                         <p class="text-muted mt-2">Registre sus datos en el portal</p>
                                     </div>
-                                    <form id="mnt_form" class="needs-validation custom-form mt-4 pt-2" novalidate="" action="index.html">
+                                    <form id="mnt_form" class="needs-validation custom-form mt-4 pt-2" novalidate="">
                                         <div class="mb-3">
                                             <label for="usu_correo" class="form-label">Correo Electronico</label>
                                             <input type="email" class="form-control" id="usu_correo" name="usu_correo" placeholder="Ingrese Correo Electronico" required="">

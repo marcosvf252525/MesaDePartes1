@@ -1,13 +1,24 @@
+<?php
+require_once("config/conexion.php");
+/* Si ya inició sesión, va directo al inicio */
+if (isset($_SESSION["usu_id"])) {
+    header("Location: view/home/");
+    exit;
+}
+?>
 <!doctype html>
 <html lang="es">
 
 <head>
 
     <meta charset="utf-8">
-    <title> Acceso | Marcos</title>
+    <title>Acceso | Mesa de Partes</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description">
-    <meta content="Themesbrand" name="author">
+    <meta content="Mesa de Partes virtual de Mesa de Partes - acceso de usuarios" name="description">
+    <meta content="Marcos Villafuerte Fajardo" name="author">
+
+    <!-- Sweet Alert-->
+    <link href="assets/css/sweetalert2.min.css" rel="stylesheet" type="text/css">
 
     <!-- preloader css -->
     <link rel="stylesheet" href="assets/css/preloader.min-1.css" type="text/css">
@@ -32,7 +43,7 @@
                         <div class="w-100">
                             <div class="d-flex flex-column h-100">
                                 <div class="mb-4 mb-md-5 text-center">
-                                    <a href="index-1.html" class="d-block auth-logo">
+                                    <a href="index.php" class="d-block auth-logo">
                                         <span class="logo-txt">Mesa de Partes</span>
                                     </a>
                                 </div>
@@ -41,39 +52,17 @@
                                         <h5 class="mb-0">Bienvenido de nuevo !</h5>
                                         <p class="text-muted mt-2">Inicia sesión para continuar en la Mesa de Partes.</p>
                                     </div>
-                                    <form class="custom-form mt-4 pt-2">
+                                    <form id="login_form" class="custom-form mt-4 pt-2" novalidate>
                                         <div class="mb-3">
-                                            <label class="form-label">Correo electronico</label>
-                                            <input type="email" class="form-control" id="usu_correo" placeholder="Ingrese el correo">
+                                            <label for="usu_correo" class="form-label">Correo electrónico</label>
+                                            <input type="email" class="form-control" id="usu_correo" name="usu_correo" placeholder="Ingrese el correo" autocomplete="email" required>
                                         </div>
-                                        <div class="mb-3">
-                                            <div class="d-flex align-items-start">
-                                                <div class="flex-grow-1">
-                                                    <label class="form-label">Contraseña</label>
-                                                </div>
-                                                <div class="flex-shrink-0">
-                                                    <div class="">
-                                                        <a href="auth-recoverpw-1.html" class="text-muted">
-                                                            ¿Has olvidado tu contraseña?</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-
+                                        <div class="mb-4">
+                                            <label for="usu_pass" class="form-label">Contraseña</label>
                                             <div class="input-group auth-pass-inputgroup">
-                                                <input type="password" class="form-control" placeholder="Ingrese contraseña" aria-label="Password" aria-describedby="password-addon">
-                                                <button class="btn btn-light shadow-none ms-0" type="button" id="password-addon"><i class="mdi mdi-eye-outline"></i></button>
+                                                <input type="password" class="form-control" id="usu_pass" name="usu_pass" placeholder="Ingrese contraseña" autocomplete="current-password" aria-label="Contraseña" aria-describedby="password-addon" required>
+                                                <button class="btn btn-light shadow-none ms-0" type="button" id="password-addon" aria-label="Mostrar contraseña"><i class="mdi mdi-eye-outline"></i></button>
                                             </div>
-                                        </div>
-                                        <div class="row mb-4">
-                                            <div class="col">
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox" id="remember-check">
-                                                    <label class="form-check-label" for="remember-check">
-                                                        Recuerdame
-                                                    </label>
-                                                </div>
-                                            </div>
-
                                         </div>
                                         <div class="mb-3">
                                             <button class="btn btn-primary w-100 waves-effect waves-light" type="submit">Acceder</button>
@@ -232,6 +221,12 @@
     <script src="assets/js/pace.min-1.js"></script>
     <!-- password addon init -->
     <script src="assets/js/pass-addon.init-1.js"></script>
+    <!-- Sweet Alerts js -->
+    <script src="assets/js/sweetalert2.min.js"></script>
+    <!-- validator JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/validator/13.6.0/validator.min.js"></script>
+
+    <script src="view/acceso/acceso.js"></script>
 
 </body>
 

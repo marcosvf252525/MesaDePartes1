@@ -1,0 +1,18 @@
+# Credenciales locales (usar config/config.example.php como plantilla)
+config/config.php
+.env
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Dependencias
+/vendor/
+/node_modules/

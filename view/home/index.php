@@ -1,81 +1,74 @@
 <?php
-    require_once("../../config/conexion.php");
-    require_once("../../models/Rol.php");
-    $rol = new Rol();
-    $datos = $rol->validar_menu_x_rol($_SESSION["rol_id"],"home");
-    if(isset($_SESSION["usu_id"]) and count($datos)>0){
+require_once("../../config/conexion.php");
+
+/* Página protegida: sin sesión iniciada, vuelve al acceso */
+if (!isset($_SESSION["usu_id"])) {
+    header("Location: ../../index.php");
+    exit;
+}
+
+/* Escapa los datos antes de mostrarlos (evita XSS) */
+$nombre = htmlspecialchars($_SESSION["usu_nomape"], ENT_QUOTES, "UTF-8");
+$correo = htmlspecialchars($_SESSION["usu_correo"], ENT_QUOTES, "UTF-8");
 ?>
 <!doctype html>
 <html lang="es">
-    <head>
-        <title>AnderCode | Inicio Mesa de Partes</title>
-        <?php require_once("../html/head.php")?>
-    </head>
 
-    <body>
+<head>
+    <meta charset="utf-8">
+    <title>Inicio | Mesa de Partes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Mesa de Partes virtual de Mesa de Partes" name="description">
+    <meta content="Marcos Villafuerte Fajardo" name="author">
 
-        <div id="layout-wrapper">
+    <link href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="../../assets/css/icons.min.css" rel="stylesheet" type="text/css">
+    <link href="../../assets/css/app.min.css" rel="stylesheet" type="text/css">
+</head>
 
-            <?php require_once("../html/header.php")?>
+<body class="bg-light">
 
-            <?php require_once("../html/menu.php")?>
-
-            <div class="main-content">
-
-                <div class="page-content">
-                    <div class="container-fluid">
-
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                                    <h4 class="mb-sm-0 font-size-18">Inicio</h4>
-
-                                    <div class="page-title-right">
-                                        <ol class="breadcrumb m-0">
-                                            <li class="breadcrumb-item"><a href="javascript: void(0);">Pages</a></li>
-                                            <li class="breadcrumb-item active">Starter Page</li>
-                                        </ol>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <div class="card border border-primary">
-                                <div class="card-header bg-transparent border-primary">
-                                    <h5 class="my-0 text-primary"><i class="mdi mdi-bullseye-arrow me-3"></i>Intrucciones para el registro de la Mesa de Partes</h5>
-                                </div>
-                                <div class="card-body">
-                                    <h5 class="card-title">Leer Atentamente : </h5>
-                                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-                                    <h6 class="card-title">Paso 1 : </h6>
-                                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-                                    <h6 class="card-title">Paso 2 : </h6>
-                                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-                                    <h6 class="card-title">Paso 3 : </h6>
-                                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <?php require_once("../html/footer.php")?>
-
+    <nav class="navbar navbar-light bg-white border-bottom">
+        <div class="container">
+            <span class="navbar-brand d-flex align-items-center gap-2">
+                <span class="fw-semibold">Mesa de Partes</span>
+            </span>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-muted d-none d-sm-inline"><i class="mdi mdi-account-circle-outline me-1"></i><?= $nombre ?></span>
+                <form method="post" action="../../controller/usuario.php?op=salir" class="m-0">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        <i class="mdi mdi-logout me-1"></i>Cerrar sesión
+                    </button>
+                </form>
             </div>
+        </div>
+    </nav>
 
+    <main class="container py-4">
+        <div class="mb-4">
+            <h4 class="mb-1">Bienvenido, <?= $nombre ?></h4>
+            <p class="text-muted mb-0">Sesión iniciada como <?= $correo ?></p>
         </div>
 
-        <?php require_once("../html/sidebar.php")?>
+        <div class="card border border-primary">
+            <div class="card-header bg-transparent border-primary">
+                <h5 class="my-0 text-primary"><i class="mdi mdi-bullseye-arrow me-2"></i>Instrucciones para el registro en la Mesa de Partes</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">La Mesa de Partes virtual permite presentar documentos a Mesa de Partes sin acudir a una oficina. Lea los pasos antes de registrar su trámite.</p>
+                <h6 class="card-title">Paso 1: Datos del trámite</h6>
+                <p class="card-text">Indique el tipo de trámite, el área de destino y una breve descripción de lo que solicita.</p>
+                <h6 class="card-title">Paso 2: Documentos</h6>
+                <p class="card-text">Adjunte sus documentos en formato PDF, legibles y firmados cuando corresponda.</p>
+                <h6 class="card-title">Paso 3: Constancia</h6>
+                <p class="card-text mb-0">Al enviar, recibirá un número de expediente para hacer el seguimiento de su trámite.</p>
+            </div>
+            <div class="card-footer bg-transparent text-muted small">
+                <i class="mdi mdi-progress-wrench me-1"></i>El módulo de registro de trámites está en desarrollo.
+            </div>
+        </div>
+    </main>
 
-        <div class="rightbar-overlay"></div>
+</body>
 
-        <?php require_once("../html/js.php")?>
-
-    </body>
 </html>
-<?php
-  }else{
-    header("Location:".Conectar::ruta()."index.php");
-  }
-?>

@@ -1,79 +1,80 @@
+var timerInterval;
+
 function init() {
-    /* TODO: Escucha el evento submit del formulario */
-    $("#mnt_form").on("submit", function(e){
+    /* Escucha el envío del formulario */
+    $("#mnt_form").on("submit", function (e) {
         e.preventDefault();
-        if(isFormValid()){
-            /* TODO: Si es válido, enviar datos */
-            registrar(e);
-        }else{
-            /* TODO: si no es válido, muestra mensajes de error */
+        if (isFormValid()) {
+            /* Si es válido, envía los datos */
+            registrar();
+        } else {
+            /* Si no es válido, muestra los mensajes de error */
             displayValidationMessages();
         }
     });
 }
 
-function isFormValid(){
-    /* TODO: Usa Validator.js para validar cada campo del formulario */
-    return validateEmail() && validateEmail("usu_nomape") && validatePassword() && validatePasswordMatch();
+function isFormValid() {
+    /* Valida cada campo con validator.js (el servidor vuelve a validar todo) */
+    var correoOk = validateEmail();
+    var nombreOk = validateText("usu_nomape");
+    var passOk = validatePassword();
+    var coincideOk = validatePasswordMatch();
+    return correoOk && nombreOk && passOk && coincideOk;
 }
 
-function validateEmail(){
-    var email = $("#usu_correo").val();
+function validateEmail() {
+    var email = $("#usu_correo").val().trim();
     var isValid = validator.isEmail(email);
 
-    /* TODO:Muestra el mensaje de error si la validación no es exitosa */
-    displayErrorMessage("#usu_correo",isValid,"Ingrese Correo Electrónico");
+    displayErrorMessage("#usu_correo", isValid, "Ingrese un correo electrónico válido.");
 
     return isValid;
 }
 
-function validateText(fieldId){
-    var value = $("#" + fieldId).val();
-    var isValid = validator.isLength(value,{min:1});
+function validateText(fieldId) {
+    var value = $("#" + fieldId).val().trim();
+    var isValid = validator.isLength(value, { min: 1, max: 150 });
 
-    /* TODO:Muestra el mensaje de error si la validación no es exitosa */
-    displayErrorMessage("#" + fieldId ,isValid,"Este campo es obligatorio.");
+    displayErrorMessage("#" + fieldId, isValid, "Este campo es obligatorio.");
 
     return isValid;
 }
 
-function validatePassword(){
+function validatePassword() {
     var password = $("#usu_pass").val();
-    var isValid = validator.isLength(password,{min: 8});
+    var isValid = validator.isLength(password, { min: 8, max: 72 });
 
-    /* TODO:Muestra el mensaje de error si la validación no es exitosa */
-    displayErrorMessage("#usu_pass" ,isValid,"La contraseña debe tener al menos 8 caracteres.");
+    displayErrorMessage("#usu_pass", isValid, "La contraseña debe tener entre 8 y 72 caracteres.");
 
     return isValid;
 }
 
-function validatePasswordMatch(){
+function validatePasswordMatch() {
     var password = $("#usu_pass").val();
     var confirmPassword = $("#usu_pass_confir").val();
-    var isValid = validator.equals(password,confirmPassword);
+    var isValid = confirmPassword.length > 0 && validator.equals(password, confirmPassword);
 
-    /* TODO:Muestra el mensaje de error si la validación no es exitosa */
-    displayErrorMessage("#usu_pass_confir" ,isValid,"Las contraseñas no coinciden.");
+    displayErrorMessage("#usu_pass_confir", isValid, "Las contraseñas no coinciden.");
 
     return isValid;
 }
 
-function displayErrorMessage(fieldSelector, isValid, message){
-    /* TODO: Busca el elemento de mensaje de error y actualiza su contenido */
+function displayErrorMessage(fieldSelector, isValid, message) {
+    /* Busca el contenedor de error debajo del campo y actualiza su texto */
     var errorField = $(fieldSelector).next(".validation-error");
     errorField.text(isValid ? "" : message);
     errorField.toggleClass("text-danger", !isValid);
 }
 
-function displayValidationMessages(){
-    /* TODO: Muestra mensajes de error cerca de los campos del formulario */
+function displayValidationMessages() {
     validateEmail();
     validateText("usu_nomape");
     validatePassword();
     validatePasswordMatch();
 }
 
-function registrar(){
+function registrar() {
     var formData = new FormData($("#mnt_form")[0]);
     $.ajax({
         url: "../../controller/usuario.php?op=registrar",
@@ -81,45 +82,56 @@ function registrar(){
         data: formData,
         contentType: false,
         processData: false,
-        success: function(datos){
-            if (datos == 1){
+        success: function (datos) {
+            if (datos == 1) {
                 Swal.fire({
                     title: "Registro",
-                    text: "Se registro correctamente. Por Favor iniciar sesion. Redireccionando en 10 segundos.",
+                    html: "Se registró correctamente. Redireccionando al inicio de sesión en <b>5</b> segundos.",
                     icon: "success",
                     confirmButtonColor: "#5156be",
                     timer: 5000,
                     timerProgressBar: true,
-                    didOpen: function(){
+                    didOpen: function () {
                         Swal.showLoading();
                         timerInterval = setInterval(function () {
                             var content = Swal.getHtmlContainer();
                             if (!content) return;
                             var countdownElement = content.querySelector("b");
                             if (countdownElement) {
-                              countdownElement.textContent = (Swal.getTimerLeft() / 1000).toFixed(0);
+                                countdownElement.textContent = Math.ceil(Swal.getTimerLeft() / 1000);
                             }
                         }, 100);
                     },
-                    didClose: function(){
+                    didClose: function () {
                         clearInterval(timerInterval);
                         window.location.href = "../../index.php";
                     },
-                }).then(function(result){
-                    if (result.dismiss === Swal.DismissReason.timer) {
-                        /* console.log("I was closed by the timer"); */
-                    }
                 });
-            }else if (datos == 0){
+            } else if (datos == 0) {
                 Swal.fire({
                     title: "Registro",
-                    text: "El correo electronico ya existe.",
+                    text: "El correo electrónico ya está registrado.",
                     icon: "error",
                     confirmButtonColor: "#5156be",
                 });
+            } else {
+                Swal.fire({
+                    title: "Registro",
+                    text: "Revise los datos ingresados.",
+                    icon: "warning",
+                    confirmButtonColor: "#5156be",
+                });
             }
-            /* console.log(datos); */
-        }
+        },
+        error: function () {
+            Swal.fire({
+                title: "Registro",
+                text: "No se pudo conectar con el servidor. Inténtelo más tarde.",
+                icon: "error",
+                confirmButtonColor: "#5156be",
+            });
+        },
     });
 }
+
 init();
